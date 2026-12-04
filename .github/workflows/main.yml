@@ -12,6 +12,12 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
+    # THÊM 3 DÒNG NÀY VÀO ĐÂY:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
     - name: Push to Public Repo
       uses: cpina/github-action-push-to-another-repository@main
       env:
