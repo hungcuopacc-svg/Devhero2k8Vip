@@ -1,4 +1,4 @@
-name: Deploy BF.lua
+name: Build and Deploy BF.lua
 
 on:
   push:
@@ -6,25 +6,34 @@ on:
       - main
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
+
     steps:
-    - name: Checkout
+    # 1. Lấy code từ repo Private
+    - name: Checkout Private Repo
       uses: actions/checkout@v4
 
-    # THÊM 3 DÒNG NÀY VÀO ĐÂY:
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
+    # 2. Cài đặt Python
+    - name: Set up Python
+      uses: actions/setup-python@v5
       with:
-        node-version: '20'
+        python-version: '3.x'
 
+    # 3. Chạy script build.py (Tạo ra file BF.lua)
+    - name: Run build script
+      run: python scripts/build.py
+
+    # 4. Push file BF.lua sang Repo Public
     - name: Push to Public Repo
       uses: cpina/github-action-push-to-another-repository@main
       env:
         API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB }}
       with:
-        source-directory: '.'
+        # Nếu file BF.lua được sinh ra ở thư mục gốc, để '.'. 
+        # Nếu nó nằm trong thư mục 'dist', hãy sửa thành 'dist'
+        source-directory: '.' 
         destination-github-username: 'hungcuopacc-svg'
         destination-repository-name: 'Devhero2k8Vip'
-        user-email: 'email_that_cua_ban@gmail.com' # NHỚ ĐỔI THÀNH EMAIL GITHUB CỦA BẠN
+        user-email: 'hungcuopacc@gmail.com'
         target-branch: main
