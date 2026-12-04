@@ -1,0 +1,26 @@
+name: Auto Deploy BF.lua
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Private Repo
+      uses: actions/checkout@v4
+
+    - name: Deploy to Public Repo
+      uses: cpina/github-action-push-to-another-repository@main
+      env:
+        API_TOKEN_GITHUB: ${{ secrets.PAT_TOKEN }}
+      with:
+        source-directory: '.' # Nếu file BF.lua nằm trong thư mục khác, hãy sửa lại (ví dụ: 'dist')
+        destination-github-username: 'hungcuopacc-svg'
+        destination-repository-name: 'Devhero2k8Vip'
+        user-email: 'email-cua-ban@gmail.com' # Nhớ thay bằng email GitHub của bạn
+        target-branch: main
+        commit-message: "Auto update: BF.lua"
