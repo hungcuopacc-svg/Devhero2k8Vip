@@ -1,0 +1,24 @@
+name: Deploy BF.lua
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Push to Public Repo
+      uses: cpina/github-action-push-to-another-repository@main
+      env:
+        API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB }}
+      with:
+        source-directory: '.'
+        destination-github-username: 'hungcuopacc-svg'
+        destination-repository-name: 'Devhero2k8Vip'
+        user-email: 'email_that_cua_ban@gmail.com' # NHỚ ĐỔI THÀNH EMAIL GITHUB CỦA BẠN
+        target-branch: main
